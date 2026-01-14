@@ -1,6 +1,6 @@
 # 16p12.2-Locus-Characterization
 
-# Responsitory Organization
+# Repository Organization
 This repository contains scripts for de novo assembly of 16p12.1 deletion family genomes, extraction of 16p12.2 loci from assembled genomes, and analysis of the extracted loci.
 Files are organized into separate directories for each major step of analysis. Each directory contains its own README describing the scripts and files contained in the directory.
 These directories are:
