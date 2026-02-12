@@ -10,7 +10,7 @@ DUP_DIR='/path/to/parsed/DupMasker/Parsed_RM'
 BED_DIR='/path/to/16p12.2/loci/Subset_ROI'
 OUTPUT_DIR='/path/to/output/directory/'
 
-species=['T2T', 'Chimpanzee', 'Bonobo', 'Gorilla', 'Orangutan_B', 'Orangutan_S', 'Siamang']
+species=['T2T', 'Chimpanzee', 'Bonobo', 'Gorilla', 'Orangutan_B', 'Orangutan_S', 'Siamang', 'Macaque']
 
 # Calculate duplicated and unique sequence
 lenlst=[]

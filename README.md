@@ -12,7 +12,7 @@ These directories are:
 - 06_Variant_Detection: Scripts using PAV to identify the 16p12.1 deletion in affected families and to detect inversions in extracted 16p12.2 loci.
 - 07_NAHR: Scripts for detecting recombination events in 16p12.1 deletion probands, particularly NAHR events that may have resulted in the deletion in _de novo_ probands.
 - 08_Deletion_Breakpoints: Scripts for analyzing the sequence context around 16p12.1 deletion breakpoints identified by PAV.
-- 09_Evolutionary_History: Scripts for analyzing the 16p12.2 syntenic region in CHM13 and multiple other ape species.
+- 09_Evolutionary_History: Scripts for analyzing the 16p12.2 syntenic region in CHM13 and other non-human primates.
 - 10_Inversions: Scripts for analyzing 16p12.2 region inversions called by PAV.
 
 # Acknowledgements

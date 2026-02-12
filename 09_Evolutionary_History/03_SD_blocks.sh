@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Gather SD blocks from primate 16p12 loci
-# Run once for each ape species
+# Run once for each primate species
 
 # Input and output
 SPEC=SPECIES_NAME

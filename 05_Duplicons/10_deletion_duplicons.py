@@ -11,7 +11,7 @@ plt.rcParams['pdf.fonttype']=42
 # Plot duplicons in 16p12.1 deletion haplotypes and parents of origin
 
 # Input and output
-DUPLICONS='/path/to/Pangenome_Graph/Duplicon/Duplicon_units.csv'
+DUPLICONS='/path/to/Pangenome_Graph/Duplicon/Human_duplicons.csv'
 LOCUS_DIR='/path/to/Subset_ROI/'
 BED_FILES='/path/to/list/of/samples/and/SD/block/bedfiles.txt' # A file with two columns - 1st column is Sample ID and 2nd column is SD block bedfile location
 OUTPUT_FIG='/path/to/output/figure/Deletion_duplicons.pdf'
@@ -57,18 +57,17 @@ for idx, row in beds.iterrows():
 		block=row2.Block
 		ax.plot([row2.Start, row2.End], [y+0.4, y+0.4], color=row2.color, lw=5)
 
-		pggb_id=row.Sample.replace('.', '#').replace('hap', '')+'#'+block
-		sdup=duplicons[duplicons.Sample==pggb_id]
-		for idx3, row3 in sdup.iterrows():
-				if row3.Strand=='+':
-					arrstart=row3.Start
-					arrend=row3.End
-				elif row3.Strand=='-':
-					arrstart=row3.End
-					arrend=row3.Start
-				# Plot SD
-				ax.fill((arrstart+row2.Start, arrend+row2.Start, arrstart+row2.Start, arrstart+row2.Start),
-						(y-0.1, y, y+0.1, y-0.1), color=row3.color)
+	sdup=duplicons[duplicons.Sample==row.Sample]
+	for idx3, row3 in sdup.iterrows():
+		if row3.Strand=='+':
+			arrstart=row3.Start
+			arrend=row3.End
+		elif row3.Strand=='-':
+			arrstart=row3.End
+			arrend=row3.Start
+		# Plot SD
+		ax.fill((arrstart, arrend, arrstart, arrstart),
+				(y-0.1, y, y+0.1, y-0.1), facecolor=row3.Color, edgecolor='None')
 
 	ylab.append(row.Sample)
 	y+=1
@@ -102,24 +101,20 @@ for idx, row in beds.iterrows():
 		block=row2.Block
 		ax.plot([row2.Start, row2.End], [y+0.5, y+0.5], color=row2.color, lw=5)
 
-		pggb_id=row.Sample.replace('.', '#').replace('hap', '')+'#'+block
-		sdup=duplicons[duplicons.Sample==pggb_id]
-		for idx3, row3 in sdup.iterrows():
-				if row3.Strand=='+':
-					arrstart=row3.Start
-					arrend=row3.End
-				elif row3.Strand=='-':
-					arrstart=row3.End
-					arrend=row3.Start
-				# Plot SD
-				ax.fill((arrstart+row2.Start, arrend+row2.Start, arrstart+row2.Start, arrstart+row2.Start),
-						(y-0.2, y, y+0.2, y-0.2), color=row3.color)
+	sdup=duplicons[duplicons.Sample==row.Sample]
+	for idx3, row3 in sdup.iterrows():
+		if row3.Strand=='+':
+			arrstart=row3.Start
+			arrend=row3.End
+		elif row3.Strand=='-':
+			arrstart=row3.End
+			arrend=row3.Start
+		# Plot SD
+		ax.fill((arrstart, arrend, arrstart, arrstart),
+				(y-0.2, y, y+0.2, y-0.2), facecolor=row3.Color, edgecolor='None')
 				
 	# Add lines connecting related duplicons
-	dup=duplicons[(duplicons.Sample.str.contains(row.Sample.replace('.', '#').replace('hap', '')))]
-	for bp in ['BP1', 'BP2', 'BP3']:
-		dup.loc[dup.Sample.str.contains(bp), 'Start']=dup[dup.Sample.str.contains(bp)].Start+bed[bed.Block==bp].Start.to_list()[0]
-		dup.loc[dup.Sample.str.contains(bp), 'End']=dup[dup.Sample.str.contains(bp)].End+bed[bed.Block==bp].Start.to_list()[0]
+	dup=duplicons[(duplicons.Sample==row.Sample)]
 	for idx4, row4 in dup.iterrows():
 		if row4.Strand=='+':
 			arrstart=row4.Start
@@ -127,7 +122,7 @@ for idx, row in beds.iterrows():
 		elif row4.Strand=='-':
 			arrstart=row4.End
 			arrend=row4.Start
-		sameh=dup[(dup.HOR==row4.HOR) & (dup.index!=idx4)].copy().reset_index(drop=True)
+		sameh=dup[(dup.Duplicon==row4.Duplicon) & (dup.index!=idx4)].copy().reset_index(drop=True)
 		sameh=sameh[sameh.Strand==row4.Strand]
 		if sameh.shape[0]>0:
 			for idx5, row5 in sameh.iterrows():

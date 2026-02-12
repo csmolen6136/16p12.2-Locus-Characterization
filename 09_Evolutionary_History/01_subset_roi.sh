@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Extract 16p12.2 syntenic region in ape species
+# Extract 16p12.2 syntenic region in primate species
 # This step will be run once per species
 
 # Inputs and outputs

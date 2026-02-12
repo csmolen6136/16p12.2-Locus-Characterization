@@ -11,7 +11,7 @@ plt.rcParams['pdf.fonttype']=42
 
 # Input and output
 CLUST='/path/to/Pangenome_Graph/Clustering/odgi_clusters.csv'
-DUPLICONS='/path/to/Pangenome_Graph/Duplicon/Duplicon_units.csv'
+DUPLICONS='/path/to/Pangenome_Graph/Duplicon/Human_duplicons.csv'
 ANC='/path/to/sample/ancestry.txt' # A file with Sample IDs and sample ancestry
 BED_FILES='/path/to/list/of/samples/and/SD/block/bedfiles.txt' # A file with two columns - 1st column is Sample ID and 2nd column is SD block bedfile location
 LOCUS_DIR='/path/to/Subset_ROI/'
@@ -81,13 +81,7 @@ for hap in haps:
 		axs[0].plot([row.Start, row.End], [x-0.3, x-0.3], color={'BP1':'#EB8A90', 'BP2':'#2D82B7', 'BP3':'#42E2B8'}[row.Block], lw=2)
 
 	# Get duplicons
-	sdup=duplicons[duplicons.Sample.str.contains(f'{samp}#{hap_num}#')].copy()
-	for block in ['BP1', 'BP2', 'BP3']:
-		if block not in bed.Block.to_list():
-			continue
-		bstart=bed[bed.Block==block].Start.to_list()[0]
-		sdup.loc[sdup.Sample.str.contains(block), 'Start']=sdup[sdup.Sample.str.contains(block)].Start+bstart
-		sdup.loc[sdup.Sample.str.contains(block), 'End']=sdup[sdup.Sample.str.contains(block)].End+bstart
+	sdup=duplicons[duplicons.Sample==samp_full]
 
 	# Plot HORs
 	for idx, row in sdup.iterrows():
@@ -100,7 +94,7 @@ for hap in haps:
 		# Plot SD
 		axs[0].fill((arrstart, arrend, arrstart, arrstart),
 					(x-0.25, x, x+0.25, x-0.25),
-					color=row.color)
+					facecolor=row.Color, edgecolor='None')
 
 	# Plot counts by ancestry
 	bottom=0

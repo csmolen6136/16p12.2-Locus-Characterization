@@ -12,7 +12,7 @@ plt.rcParams['pdf.fonttype']=42
 
 # Input and output
 CLUST='/path/to/Pangenome_Graph/Clustering/odgi_clusters.csv'
-DUPLICONS='/path/to/Pangenome_Graph/Duplicon/Duplicon_units.csv'
+DUPLICONS='/path/to/Pangenome_Graph/Duplicon/Human_duplicons.csv'
 ANC='/path/to/sample/ancestry.txt' # A file with Sample IDs and sample ancestry
 BED_FILES='/path/to/list/of/samples/and/SD/block/bedfiles.txt' # A file with two columns - 1st column is Sample ID and 2nd column is SD block bedfile location
 
@@ -71,20 +71,20 @@ for block in ['BP1', 'BP2', 'BP3']:
 		axs[0].plot([0, bend-bstart], [x, x], color='k', zorder=-1, lw=2)
 
 		# Get HORs
-		sdup=duplicons[duplicons.Sample==f'{samp}#{hap}#{block}']
+		sdup=duplicons[(duplicons.Sample==samp_full) & (duplicons.Block==block)]
 
 		# Plot HORs
 		for idx, row in sdup.iterrows():
 			if row.Strand=='+':
-				arrstart=row.Start
-				arrend=row.End
+				arrstart=row.Start-bstart
+				arrend=row.End-bstart
 			elif row.Strand=='-':
-				arrstart=row.End
-				arrend=row.Start
+				arrstart=row.End-bstart
+				arrend=row.Start-bstart
 			# Plot SD
 			axs[0].fill((arrstart, arrend, arrstart, arrstart),
 						(x-0.25, x, x+0.25, x-0.25),
-						color=row.color)
+						facecolor=row.Color, edgecolor='None')
 
 		# Plot counts by ancestry
 		bottom=0

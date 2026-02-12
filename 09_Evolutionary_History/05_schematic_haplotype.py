@@ -13,7 +13,7 @@ SD_DIR='/path/to/primate/SD/blocks/directory/Self_Alignment'
 T2T_SD='/path/to/chm13/SD/blocks.bed'
 OUTPUT_FIG='/path/to/output/figure/Simplified_region_plots.pdf'
 
-species=['T2T', 'Chimpanzee', 'Bonobo', 'Gorilla', 'Orangutan_B', 'Orangutan_S', 'Siamang']
+species=['T2T', 'Chimpanzee', 'Bonobo', 'Gorilla', 'Orangutan_B', 'Orangutan_S', 'Siamang', 'Macaque']
 buffer=100000
 
 # Load gene list

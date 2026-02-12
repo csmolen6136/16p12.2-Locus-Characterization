@@ -9,7 +9,7 @@ import random
 DM_DIR='/path/to/input/directory/RepeatMasker'
 OUTPUT_DIR='/path/to/output/directory/Parsed_RM'
 
-species=['T2T', 'Chimpanzee', 'Bonobo', 'Gorilla', 'Orangutan_B', 'Orangutan_S', 'Siamang']
+species=['T2T', 'Chimpanzee', 'Bonobo', 'Gorilla', 'Orangutan_B', 'Orangutan_S', 'Siamang', 'Macaque']
 
 # Parse by species
 specstat=pd.DataFrame({'SDID':[]})

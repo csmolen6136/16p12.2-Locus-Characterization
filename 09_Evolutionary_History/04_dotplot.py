@@ -13,7 +13,7 @@ buffer=100000
 
 start=21000000
 end=23500000
-species=['Chimpanzee', 'Bonobo', 'Gorilla', 'Orangutan_B', 'Orangutan_S', 'Siamang']
+species=['Chimpanzee', 'Bonobo', 'Gorilla', 'Orangutan_B', 'Orangutan_S', 'Siamang', 'Macaque']
 
 # Load data
 df=pd.read_csv(BEDPE, sep='\t')
